@@ -5,14 +5,14 @@
 | Metric | Value |
 | --- | --- |
 | Total | 14 |
-| Passed | 14 |
+| Passed | 12 |
 | Failed | 0 |
-| Skipped | 0 |
-| Coverage | 95.18% |
+| Skipped | 2 |
+| Coverage | 86.04% |
 | Threshold | 0.00% |
 
 ### Packages
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 14 | 0 | 95.18% |
+| . | pass | 14 | 0 | 86.04% |
