@@ -1,10 +1,10 @@
 # Go Report Card
 
-**Grade: A+** (97.5%)
+**Grade: A+** (97.6%)
 
 | Metric | Value |
 | ------ | ----- |
-| Files | 14 |
+| Files | 15 |
 | Issues | 1 |
 
 ## Checks
@@ -12,7 +12,7 @@
 | Check | Score |
 | ----- | ----- |
 | gofmt | 100% |
-| go_vet | 92% |
+| go_vet | 93% |
 | gocyclo | 100% |
 | ineffassign | 100% |
 | license | 100% |

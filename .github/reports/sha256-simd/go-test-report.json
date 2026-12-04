@@ -1,24 +1,24 @@
 {
   "schema_version": "1.0",
   "tests": {
-    "total": 18,
-    "passed": 17,
+    "total": 20,
+    "passed": 19,
     "failed": 0,
     "skipped": 1
   },
   "coverage": {
-    "covered_statements": 343,
+    "covered_statements": 355,
     "total_statements": 361,
-    "percentage": 95.01,
+    "percentage": 98.34,
     "threshold": 0
   },
   "packages": [
     {
       "name": ".",
       "status": "pass",
-      "tests": 18,
+      "tests": 20,
       "failed": 0,
-      "coverage": 95.01
+      "coverage": 98.34
     }
   ],
   "failures": null
