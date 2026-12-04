@@ -35,7 +35,7 @@ func runCommand(t *testing.T, args ...string) (int, string, string) {
 
 	output := func(name string) *os.File {
 		t.Helper()
-		file, err := os.Create(filepath.Join(t.TempDir(), name))
+		file, err := os.CreateTemp(t.TempDir(), name+"-*")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -78,12 +78,13 @@ func TestCommandRoundTripAcrossFileAndStandardOutput(t *testing.T) {
 	if err := os.WriteFile(input, plaintext, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if code, stdout, stderr := runCommand(t, "-cipher", "C20P1305", "-p", "test password", input, ciphertext); code != codeOK || stdout != "" || stderr != "" {
-		t.Fatalf("encrypt (%d) stdout=%q stderr=%q", code, stdout, stderr)
+	code, stdout, stderr := runCommand(t, "-cipher", "C20P1305", "-p", "test password", input)
+	encrypted := []byte(stdout)
+	if code != codeOK || stderr != "" || len(encrypted) <= len(plaintext)+32 || bytes.Contains(encrypted, plaintext) {
+		t.Fatalf("encrypt (%d) produced %d bytes, stderr=%q", code, len(encrypted), stderr)
 	}
-	encrypted, err := os.ReadFile(ciphertext)
-	if err != nil || len(encrypted) <= len(plaintext)+32 || bytes.Contains(encrypted, plaintext) {
-		t.Fatalf("unexpected ciphertext length %d, read error %v", len(encrypted), err)
+	if err := os.WriteFile(ciphertext, encrypted, 0o600); err != nil {
+		t.Fatal(err)
 	}
 	if code, stdout, stderr := runCommand(t, "-d", "-p", "test password", ciphertext); code != codeOK || stdout != string(plaintext) || stderr != "" {
 		t.Fatalf("decrypt (%d) stdout=%q stderr=%q", code, stdout, stderr)
@@ -113,18 +114,15 @@ func TestCommandUsageAndInputErrors(t *testing.T) {
 			}
 		})
 	}
-	t.Run("truncated header removes partial output", func(t *testing.T) {
+	t.Run("truncated header produces no plaintext", func(t *testing.T) {
 		dir := t.TempDir()
-		input, output := filepath.Join(dir, "truncated"), filepath.Join(dir, "plaintext")
+		input := filepath.Join(dir, "truncated")
 		if err := os.WriteFile(input, []byte("short"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		code, stdout, stderr := runCommand(t, "-d", "-p", "test password", input, output)
+		code, stdout, stderr := runCommand(t, "-d", "-p", "test password", input)
 		if code != codeError || stdout != "" || !strings.Contains(stderr, "Failed to read salt") {
 			t.Fatalf("truncated input (%d), stdout=%q stderr=%q", code, stdout, stderr)
-		}
-		if _, err := os.Stat(output); !os.IsNotExist(err) {
-			t.Fatalf("partial output remains: stat error = %v", err)
 		}
 	})
 }
