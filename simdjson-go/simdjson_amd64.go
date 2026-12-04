@@ -134,25 +134,7 @@ func ParseNDStream(r io.Reader, res chan<- Stream, reuse <-chan *ParsedJson) {
 	}}
 	conc := (runtime.GOMAXPROCS(0) + 1) / 2
 	queue := make(chan chan Stream, conc)
-	go func() {
-		// Forward finished items in order.
-		defer close(res)
-		end := false
-		for items := range queue {
-			i := <-items
-			select {
-			case res <- i:
-			default:
-				if !end {
-					// Block if we haven't returned an error
-					res <- i
-				}
-			}
-			if i.Error != nil {
-				end = true
-			}
-		}
-	}()
+	go forwardNDStream(queue, res)
 	go func() {
 		defer close(queue)
 		for {
@@ -216,6 +198,26 @@ func ParseNDStream(r io.Reader, res chan<- Stream, reuse <-chan *ParsedJson) {
 			}
 		}
 	}()
+}
+
+func forwardNDStream(queue <-chan chan Stream, res chan<- Stream) {
+	// Forward finished items in order.
+	defer close(res)
+	end := false
+	for items := range queue {
+		i := <-items
+		select {
+		case res <- i:
+		default:
+			if !end {
+				// Block if we haven't returned an error
+				res <- i
+			}
+		}
+		if i.Error != nil {
+			end = true
+		}
+	}
 }
 
 func queueError(queue chan chan Stream, err error) {
