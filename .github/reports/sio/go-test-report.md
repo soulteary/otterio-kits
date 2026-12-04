@@ -4,16 +4,16 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 23 |
-| Passed | 22 |
+| Total | 28 |
+| Passed | 27 |
 | Failed | 0 |
 | Skipped | 1 |
-| Coverage | 69.17% |
+| Coverage | 81.29% |
 | Threshold | 0.00% |
 
 ### Packages
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 23 | 0 | 78.90% |
-| cmd/ncrypt | no\_tests | 0 | 0 | 0.00% |
+| . | pass | 26 | 0 | 84.88% |
+| cmd/ncrypt | pass | 2 | 0 | 55.83% |

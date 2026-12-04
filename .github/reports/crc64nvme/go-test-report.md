@@ -4,15 +4,15 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 3 |
-| Passed | 3 |
+| Total | 5 |
+| Passed | 5 |
 | Failed | 0 |
 | Skipped | 0 |
-| Coverage | 70.77% |
+| Coverage | 100.00% |
 | Threshold | 0.00% |
 
 ### Packages
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 3 | 0 | 70.77% |
+| . | pass | 5 | 0 | 100.00% |

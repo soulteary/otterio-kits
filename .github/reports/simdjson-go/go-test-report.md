@@ -4,16 +4,16 @@
 
 | Metric | Value |
 | --- | --- |
-| Total | 65 |
-| Passed | 64 |
+| Total | 74 |
+| Passed | 73 |
 | Failed | 0 |
 | Skipped | 1 |
-| Coverage | 63.92% |
+| Coverage | 79.61% |
 | Threshold | 0.00% |
 
 ### Packages
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 65 | 0 | 71.96% |
-| examples/openrtb | no\_tests | 0 | 0 | 0.00% |
+| . | pass | 69 | 0 | 77.54% |
+| examples/openrtb | pass | 5 | 0 | 96.14% |

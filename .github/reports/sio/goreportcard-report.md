@@ -4,7 +4,7 @@
 
 | Metric | Value |
 | ------ | ----- |
-| Files | 12 |
+| Files | 14 |
 | Issues | 0 |
 
 ## Checks
