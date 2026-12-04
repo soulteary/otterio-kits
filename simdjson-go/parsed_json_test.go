@@ -266,6 +266,57 @@ func checkIterRoundTrip(t *testing.T, root Iter, parsed *ParsedJson, want string
 	}
 }
 
+func setScalarValuesToNull(t *testing.T, iter Iter) {
+	t.Helper()
+	for {
+		typ := iter.Type()
+		switch typ {
+		case TypeBool, TypeNull:
+			err := iter.SetNull()
+			if err != nil {
+				t.Errorf("Unable to set value: %v", err)
+			}
+
+			if iter.Type() != TypeNull {
+				t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
+			}
+		case TypeFloat, TypeUint, TypeInt:
+			err := iter.SetNull()
+			if err != nil {
+				t.Errorf("Unable to set value: %v", err)
+			}
+
+			if iter.Type() != TypeNull {
+				t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
+			}
+		case TypeString:
+			// Most are keys so cannot be nulled.
+			s, _ := iter.String()
+			switch s {
+			case "astring", "initial value":
+				err := iter.SetNull()
+				if err != nil {
+					t.Errorf("Unable to set value: %v", err)
+				}
+
+				if iter.Type() != TypeNull {
+					t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
+				}
+			}
+		case TypeRoot, TypeObject, TypeArray:
+		default:
+			err := iter.SetNull()
+			if err == nil {
+				t.Errorf("Value should not be settable for type %v", typ)
+			}
+		}
+		if iter.PeekNextTag() == TagEnd {
+			break
+		}
+		iter.AdvanceInto()
+	}
+}
+
 func TestIter_SetNull(t *testing.T) {
 	if !SupportedCPU() {
 		t.SkipNow()
@@ -287,61 +338,8 @@ func TestIter_SetNull(t *testing.T) {
 				return
 			}
 			root := pj.Iter()
-			// Queue root
 			root.AdvanceInto()
-			if err != nil {
-				t.Errorf("root failed: %v", err)
-				return
-			}
-			iter := root
-			for {
-				typ := iter.Type()
-				switch typ {
-				case TypeBool, TypeNull:
-					//t.Logf("setting to %v", test.setTo)
-					err := iter.SetNull()
-					if err != nil {
-						t.Errorf("Unable to set value: %v", err)
-					}
-
-					if iter.Type() != TypeNull {
-						t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
-					}
-				case TypeFloat, TypeUint, TypeInt:
-					err := iter.SetNull()
-					if err != nil {
-						t.Errorf("Unable to set value: %v", err)
-					}
-
-					if iter.Type() != TypeNull {
-						t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
-					}
-				case TypeString:
-					// Most are keys so cannot be nulled.
-					s, _ := iter.String()
-					switch s {
-					case "astring", "initial value":
-						err := iter.SetNull()
-						if err != nil {
-							t.Errorf("Unable to set value: %v", err)
-						}
-
-						if iter.Type() != TypeNull {
-							t.Errorf("Want type %v, got %v", TypeNull, iter.Type())
-						}
-					}
-				case TypeRoot, TypeObject, TypeArray:
-				default:
-					err := iter.SetNull()
-					if err == nil {
-						t.Errorf("Value should not be settable for type %v", typ)
-					}
-				}
-				if iter.PeekNextTag() == TagEnd {
-					break
-				}
-				iter.AdvanceInto()
-			}
+			setScalarValuesToNull(t, root)
 			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
@@ -1031,26 +1029,7 @@ func TestIter_SetString(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -1121,26 +1100,7 @@ func TestIter_SetStringBytes(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
