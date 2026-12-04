@@ -7,9 +7,9 @@
     "skipped": 1
   },
   "coverage": {
-    "covered_statements": 344,
+    "covered_statements": 343,
     "total_statements": 361,
-    "percentage": 95.29,
+    "percentage": 95.01,
     "threshold": 0
   },
   "packages": [
@@ -18,7 +18,7 @@
       "status": "pass",
       "tests": 18,
       "failed": 0,
-      "coverage": 95.29
+      "coverage": 95.01
     }
   ],
   "failures": null

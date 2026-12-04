@@ -8,11 +8,11 @@
 | Passed | 17 |
 | Failed | 0 |
 | Skipped | 1 |
-| Coverage | 95.29% |
+| Coverage | 95.01% |
 | Threshold | 0.00% |
 
 ### Packages
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 18 | 0 | 95.29% |
+| . | pass | 18 | 0 | 95.01% |
