@@ -240,6 +240,32 @@ func TestExchange(t *testing.T) {
 	}
 }
 
+func checkIterRoundTrip(t *testing.T, root Iter, parsed *ParsedJson, want string) {
+	t.Helper()
+
+	out, err := root.MarshalJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(out) != want {
+		t.Errorf("want: %s\n got: %s", want, string(out))
+	}
+
+	serializer := NewSerializer()
+	restored, err := serializer.Deserialize(serializer.Serialize(nil, *parsed), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	iter := restored.Iter()
+	out2, err := iter.MarshalJSON()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(out, out2) {
+		t.Errorf("roundtrip mismatch: %s != %s", out, out2)
+	}
+}
+
 func TestIter_SetNull(t *testing.T) {
 	if !SupportedCPU() {
 		t.SkipNow()
@@ -316,26 +342,7 @@ func TestIter_SetNull(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -425,26 +432,7 @@ func TestIter_SetNull_ObjArr(t *testing.T) {
 				iter.AdvanceInto()
 			}
 			root = pj.Iter()
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -764,26 +752,7 @@ func TestIter_SetBool(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -852,26 +821,7 @@ func TestIter_SetFloat(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -941,26 +891,7 @@ func TestIter_SetInt(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
@@ -1029,26 +960,7 @@ func TestIter_SetUInt(t *testing.T) {
 				}
 				iter.AdvanceInto()
 			}
-			out, err := root.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if string(out) != test.want {
-				t.Errorf("want: %s\n got: %s", test.want, string(out))
-			}
-			ser := NewSerializer()
-			pj2, err := ser.Deserialize(ser.Serialize(nil, *pj), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
-			iter2 := pj2.Iter()
-			out2, err := iter2.MarshalJSON()
-			if err != nil {
-				t.Fatal(err)
-			}
-			if !bytes.Equal(out, out2) {
-				t.Errorf("roundtrip mismatch: %s != %s", out, out2)
-			}
+			checkIterRoundTrip(t, root, pj, test.want)
 		})
 	}
 }
