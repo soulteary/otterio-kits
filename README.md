@@ -32,7 +32,7 @@ Module paths use `github.com/soulteary/otterio-kits/<directory>`. Original packa
 
 ## Development and validation
 
-The six runtime modules, two helper modules, and root workspace use **Go 1.27.4**. CI reads the version from `go.work` and runs each runtime module on Linux amd64, macOS ARM64, and Windows amd64. Repository checks enforce matching Go directives across all modules. The root `go.work` supports joint local development.
+The six runtime modules, two helper modules, and root workspace use **Go 1.27.5**. CI reads the version from `go.work` and runs each runtime module on Linux amd64, macOS ARM64, and Windows amd64. Repository checks enforce matching Go directives across all modules. The root `go.work` supports joint local development.
 
 Run these commands from the repository root:
 
