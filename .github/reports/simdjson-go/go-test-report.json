@@ -7,9 +7,9 @@
     "skipped": 1
   },
   "coverage": {
-    "covered_statements": 2086,
+    "covered_statements": 2094,
     "total_statements": 2320,
-    "percentage": 89.91,
+    "percentage": 90.26,
     "threshold": 0
   },
   "packages": [
@@ -18,7 +18,7 @@
       "status": "pass",
       "tests": 94,
       "failed": 0,
-      "coverage": 89.13
+      "coverage": 89.52
     },
     {
       "name": "examples/openrtb",
