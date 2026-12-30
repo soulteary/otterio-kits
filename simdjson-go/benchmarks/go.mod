@@ -9,7 +9,7 @@ require (
 	github.com/buger/jsonparser v1.8.0
 	github.com/json-iterator/go v1.1.12
 	github.com/klauspost/compress v1.21.0
-	github.com/soulteary/otterio-kits/simdjson-go v0.4.10
+	github.com/soulteary/otterio-kits/simdjson-go v0.4.12
 )
 
 replace github.com/soulteary/otterio-kits/simdjson-go => ../
