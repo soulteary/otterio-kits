@@ -1,29 +1,24 @@
 # Go Report Card
 
-**Grade: A+** (97.6%)
+**Grade: A+** (100.0%)
 
 | Metric | Value |
 | ------ | ----- |
 | Files | 15 |
-| Issues | 1 |
+| Issues | 0 |
 
 ## Checks
 
 | Check | Score |
 | ----- | ----- |
+| go_vet | 100% |
 | gofmt | 100% |
-| go_vet | 93% |
 | gocyclo | 100% |
 | ineffassign | 100% |
 | license | 100% |
 | misspell | 100% |
 
-## Issues
-
-### go_vet
-
-- `vet: ./md5-server_amd64.go`
-  - Line 256: undefined: blockScalar
+No issues found. Nice work!
 
 ---
 
