@@ -20,8 +20,8 @@ little room under the original ten-minute test timeout. That module now has a
 and 20 minutes. No tests or corpus entries are skipped. Verbose test logs show
 which test or seed was running if a future run exceeds its limit.
 
-Go Test Report v1.1.2 produces each module's coverage badge, Markdown/JSON
-report and raw atomic profile from this same test run. Go Report Card v1.1.3
+Go Test Report v1.1.4 produces each module's coverage badge, Markdown/JSON
+report and raw atomic profile from this same test run. Go Report Card v1.1.8
 adds the quality badge and report. Codecov upload has been removed;
 `CODECOV_TOKEN` is no longer needed. PRs only upload evidence. Tag, release and
 manual `go-quality-reports.yml` runs publish all six sets of stable reports

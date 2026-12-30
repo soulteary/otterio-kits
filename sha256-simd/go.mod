@@ -6,4 +6,4 @@ go 1.27.5
 
 require github.com/klauspost/cpuid/v2 v2.4.2
 
-require golang.org/x/sys v0.50.0 // indirect
+require golang.org/x/sys v0.51.0 // indirect
